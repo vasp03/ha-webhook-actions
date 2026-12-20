@@ -35,6 +35,7 @@ from .const import (
     TEMPLATE_VARIABLES_SAMPLE,
 )
 from .payload import PRESET_CUSTOM, PRESET_DISCORD, PRESETS, parse_custom
+from .security import is_https_webhook_url
 
 
 def _schema(include_name: bool) -> vol.Schema:
@@ -77,7 +78,7 @@ async def _validate(hass: HomeAssistant, values: dict[str, Any]) -> dict[str, st
     """Return form errors for the given normalized values."""
     errors: dict[str, str] = {}
 
-    if not values[CONF_URL].startswith(("http://", "https://")):
+    if not is_https_webhook_url(values[CONF_URL]):
         errors[CONF_URL] = "invalid_url"
 
     if values[CONF_PRESET] == PRESET_CUSTOM:

@@ -15,6 +15,16 @@ _spec = importlib.util.spec_from_file_location("payload", _PATH)
 payload = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(payload)
 
+_SECURITY_PATH = (
+    pathlib.Path(__file__).parent.parent
+    / "custom_components"
+    / "webhook_actions"
+    / "security.py"
+)
+_security_spec = importlib.util.spec_from_file_location("security", _SECURITY_PATH)
+security = importlib.util.module_from_spec(_security_spec)
+_security_spec.loader.exec_module(security)
+
 
 class BuildPayloadTests(unittest.TestCase):
     def test_discord_plain(self):
@@ -66,6 +76,24 @@ class ParseCustomTests(unittest.TestCase):
     def test_not_an_object(self):
         with self.assertRaises(ValueError):
             payload.parse_custom("[1, 2]")
+
+
+class SecureWebhookUrlTests(unittest.TestCase):
+    def test_https_url_is_accepted(self):
+        self.assertTrue(
+            security.is_https_webhook_url("https://example.com/api/webhook")
+        )
+
+    def test_http_url_is_rejected(self):
+        self.assertFalse(
+            security.is_https_webhook_url("http://example.com/api/webhook")
+        )
+
+    def test_relative_url_is_rejected(self):
+        self.assertFalse(security.is_https_webhook_url("/api/webhook"))
+
+    def test_malformed_url_is_rejected(self):
+        self.assertFalse(security.is_https_webhook_url("https://"))
 
 
 if __name__ == "__main__":

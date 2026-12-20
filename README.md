@@ -27,7 +27,7 @@ Run **Add integration -> Webhook Actions** once per webhook:
 | Field | Meaning |
 |---|---|
 | Name | Entity name, e.g. `Discord alerts` -> `notify.discord_alerts` |
-| Webhook URL | The full webhook address. Treat it like a password |
+| Webhook URL | The full HTTPS webhook address. Treat it like a password |
 | Payload format | Discord, Slack-compatible, Generic JSON, or Custom template |
 | Default sender name | Optional. Overridable per message |
 | Custom payload template | Only used by the Custom format |
@@ -115,7 +115,8 @@ With a custom template, `extra` is **not** merged automatically. It is only avai
 
 ## Notes and limits
 
-- Requests are `POST` with a JSON body and a 15 second timeout. Any HTTP status 400 or higher raises an error you can see in the automation trace.
+- Requests are `POST` with a JSON body and a 15 second timeout. Any HTTP status 300 or higher raises an error you can see in the automation trace.
+- Webhook URLs must use HTTPS. Redirects are disabled, and redirect responses are reported as failures.
 - Discord messages are truncated to 2000 characters.
 - Services that need custom headers or a non-JSON body (plain-text ntfy publishing, for example) are not supported yet.
 - The send action reports success when the server accepts the request. It cannot tell you whether a person saw the message, so for critical alerts keep a second independent channel.
