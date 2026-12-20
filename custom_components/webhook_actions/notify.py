@@ -29,6 +29,7 @@ from .const import (
     SERVICE_SEND,
 )
 from .payload import PRESET_CUSTOM, build_payload, parse_custom
+from .url import is_https_url
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -118,10 +119,16 @@ class WebhookNotifyEntity(NotifyEntity):
 
     async def _post(self, payload: dict[str, Any]) -> None:
         """POST the payload. Error text never includes the webhook URL."""
+        url = self._config[CONF_URL]
+        if not is_https_url(url):
+            raise HomeAssistantError(
+                f"Webhook '{self._entry.title}' must use an HTTPS URL"
+            )
+
         session = async_get_clientsession(self.hass)
         try:
             async with session.post(
-                self._config[CONF_URL],
+                url,
                 json=payload,
                 timeout=aiohttp.ClientTimeout(total=REQUEST_TIMEOUT),
             ) as resp:
