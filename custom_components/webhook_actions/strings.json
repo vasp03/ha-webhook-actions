@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a webhook target",
+        "description": "Each target becomes its own notify entity. Add this integration again to create more targets, for example one per Discord channel.",
+        "data": {
+          "name": "Name",
+          "url": "Webhook URL",
+          "preset": "Payload format",
+          "username": "Default sender name (optional)",
+          "template": "Custom payload template"
+        },
+        "data_description": {
+          "name": "Used for the entity name, for example \"Discord alerts\".",
+          "url": "The full webhook address. Treat it like a password.",
+          "preset": "Discord, Slack-compatible, plain JSON, or your own template.",
+          "username": "Shown as the sender where the service supports it. Can be overridden per message.",
+          "template": "Only used by the Custom payload format. Must render a JSON object. Variables: message, title, username, extra, name."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "The URL must start with http:// or https://",
+      "name_exists": "A target with this name already exists",
+      "template_required": "A template is required for the Custom format",
+      "invalid_template": "The template does not render a valid JSON object. Wrap text values in | tojson."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Edit webhook target",
+        "data": {
+          "url": "Webhook URL",
+          "preset": "Payload format",
+          "username": "Default sender name (optional)",
+          "template": "Custom payload template"
+        },
+        "data_description": {
+          "url": "The full webhook address. Treat it like a password.",
+          "preset": "Discord, Slack-compatible, plain JSON, or your own template.",
+          "username": "Shown as the sender where the service supports it. Can be overridden per message.",
+          "template": "Only used by the Custom payload format. Must render a JSON object. Variables: message, title, username, extra, name."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "The URL must start with http:// or https://",
+      "template_required": "A template is required for the Custom format",
+      "invalid_template": "The template does not render a valid JSON object. Wrap text values in | tojson."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "discord": "Discord",
+        "slack": "Slack-compatible (Slack, Mattermost)",
+        "generic": "Generic JSON (message, title, username)",
+        "custom": "Custom template"
+      }
+    }
+  },
+  "services": {
+    "send": {
+      "name": "Send",
+      "description": "Sends a message to one or more webhook targets.",
+      "fields": {
+        "message": {
+          "name": "Message",
+          "description": "The text to send."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Optional title shown above the message."
+        },
+        "username": {
+          "name": "Sender name",
+          "description": "Overrides the target's default sender name for this message."
+        },
+        "extra": {
+          "name": "Extra fields",
+          "description": "Additional JSON fields merged into the payload (presets) or exposed as the \"extra\" variable (custom template)."
+        }
+      }
+    }
+  }
+}

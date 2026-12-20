@@ -1,0 +1,12 @@
+{
+  "domain": "webhook_actions",
+  "name": "Webhook Actions",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/vasp03/ha-webhook-actions",
+  "integration_type": "service",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/vasp03/ha-webhook-actions/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

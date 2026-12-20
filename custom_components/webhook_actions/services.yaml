@@ -1,0 +1,27 @@
+send:
+  target:
+    entity:
+      integration: webhook_actions
+      domain: notify
+  fields:
+    message:
+      required: true
+      example: "Front door left open for 10 minutes"
+      selector:
+        text:
+          multiline: true
+    title:
+      required: false
+      example: "Door alert"
+      selector:
+        text:
+    username:
+      required: false
+      example: "Home Assistant"
+      selector:
+        text:
+    extra:
+      required: false
+      example: '{"tts": true}'
+      selector:
+        object:
